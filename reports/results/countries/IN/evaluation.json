@@ -1,0 +1,335 @@
+{
+  "country_code": "IN",
+  "country_name": "India",
+  "currency": "INR",
+  "market_scope": "Bengaluru, Karnataka",
+  "dataset": {
+    "source": "Bengaluru House Price Dataset (public research/Kaggle mirror)",
+    "url": "https://www.kaggle.com/datasets/amitabhajoy/bengaluru-house-price-data",
+    "license": "Public Kaggle/GitHub mirror (educational/research use; Bengaluru market only)",
+    "rows": 12568,
+    "train_rows": 8797,
+    "validation_rows": 1885,
+    "test_rows": 1886,
+    "predictor_count": 6,
+    "target_currency": "INR",
+    "target_median": 7000000.0,
+    "target_min": 1000000.0,
+    "target_max": 234000000.0
+  },
+  "model_selection": {
+    "selected_model": "Random Forest",
+    "selection_metric": "lowest validation RMSE (log1p target transformed back to local currency)",
+    "candidates": [
+      "Ridge Regression",
+      "HistGradientBoosting",
+      "Random Forest",
+      "Extra Trees"
+    ],
+    "reproducible_random_state": 42,
+    "numeric_features": [
+      "total_sqft",
+      "bhk",
+      "bath",
+      "balcony"
+    ],
+    "categorical_features": [
+      "location",
+      "area_type"
+    ]
+  },
+  "metrics": {
+    "mae": 3076515.0204427787,
+    "rmse": 7904961.452119002,
+    "r2": 0.6241540626307522,
+    "rmsle": 0.32560257435492773
+  },
+  "metrics_label": "Untouched 15% held-out test set metrics",
+  "final_holdout": {
+    "status": "available",
+    "metrics": {
+      "mae": 3076515.0204427787,
+      "rmse": 7904961.452119002,
+      "r2": 0.6241540626307522,
+      "rmsle": 0.32560257435492773
+    },
+    "reason": "Evaluated once on an untouched 15% test split (1,886 rows) separated before preprocessing and model selection."
+  },
+  "comparison": [
+    {
+      "model": "Random Forest",
+      "validation_rmse": 7117643.077710477,
+      "validation_mae": 2904224.362665122,
+      "validation_r2": 0.6843981683922082,
+      "validation_rmsle": 0.3293352624425535
+    },
+    {
+      "model": "Extra Trees",
+      "validation_rmse": 7281293.112143505,
+      "validation_mae": 2905144.1553547876,
+      "validation_r2": 0.6697185890351061,
+      "validation_rmsle": 0.3223782221403913
+    },
+    {
+      "model": "HistGradientBoosting",
+      "validation_rmse": 7295887.826698225,
+      "validation_mae": 2850042.4971488514,
+      "validation_r2": 0.6683932217303803,
+      "validation_rmsle": 0.3147356499529421
+    },
+    {
+      "model": "Ridge Regression",
+      "validation_rmse": 414290763.58326316,
+      "validation_mae": 14107524.831903797,
+      "validation_r2": -1068.2459279054558,
+      "validation_rmsle": 0.40392351168505836
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "total_sqft",
+      "importance_mean": 6647885.296302624,
+      "importance_std": 52951.16120071286
+    },
+    {
+      "feature": "bath",
+      "importance_mean": 398062.63550367625,
+      "importance_std": 53887.71385544125
+    },
+    {
+      "feature": "area_type",
+      "importance_mean": 287027.82701721555,
+      "importance_std": 139007.83876504735
+    },
+    {
+      "feature": "bhk",
+      "importance_mean": 203134.15564999077,
+      "importance_std": 52770.04882329347
+    },
+    {
+      "feature": "balcony",
+      "importance_mean": 166198.04813151364,
+      "importance_std": 187951.70282437644
+    },
+    {
+      "feature": "location",
+      "importance_mean": 159364.78590404196,
+      "importance_std": 22759.10279152305
+    }
+  ],
+  "feature_importance_note": "Permutation importance (negative RMSE) computed on a 1,500-row subsample of the untouched test split.",
+  "diagnostics": {
+    "source": "Untouched 15% test-set diagnostics (held out from training and model selection).",
+    "actual_vs_predicted_by_quintile": [
+      {
+        "price_quintile": 1,
+        "count": 383,
+        "actual_mean": 3742848.563968668,
+        "predicted_mean": 4545463.738063841,
+        "mean_actual_minus_predicted": -802615.1740951719,
+        "mean_absolute_error": 952267.872185974
+      },
+      {
+        "price_quintile": 2,
+        "count": 377,
+        "actual_mean": 5413245.358090186,
+        "predicted_mean": 5739382.8440832095,
+        "mean_actual_minus_predicted": -326137.4859930239,
+        "mean_absolute_error": 893196.1657416642
+      },
+      {
+        "price_quintile": 3,
+        "count": 387,
+        "actual_mean": 7229859.173126615,
+        "predicted_mean": 7633759.457086793,
+        "mean_actual_minus_predicted": -403900.28396017884,
+        "mean_absolute_error": 1621669.8999487064
+      },
+      {
+        "price_quintile": 4,
+        "count": 368,
+        "actual_mean": 10749345.108695652,
+        "predicted_mean": 10711911.567002568,
+        "mean_actual_minus_predicted": 37433.54169308257,
+        "mean_absolute_error": 2832163.630805682
+      },
+      {
+        "price_quintile": 5,
+        "count": 371,
+        "actual_mean": 27811320.75471698,
+        "predicted_mean": 23322986.88279758,
+        "mean_actual_minus_predicted": 4488333.871919401,
+        "mean_absolute_error": 9248062.834519152
+      }
+    ],
+    "residual_summary": {
+      "definition": "actual price minus predicted price",
+      "mean": 579152.9989579758,
+      "median": -28707.378582120407,
+      "underprediction_fraction": 0.49204665959703076,
+      "quantiles": [
+        {
+          "percentile": 0.05,
+          "residual": -5294066.036021298
+        },
+        {
+          "percentile": 0.25,
+          "residual": -1055671.0880495335
+        },
+        {
+          "percentile": 0.5,
+          "residual": -28707.378582120407
+        },
+        {
+          "percentile": 0.75,
+          "residual": 1325170.1212791353
+        },
+        {
+          "percentile": 0.95,
+          "residual": 7768819.064316601
+        }
+      ]
+    }
+  },
+  "form_options": {
+    "locations": [
+      "5th Phase JP Nagar",
+      "7th Phase JP Nagar",
+      "8th Phase JP Nagar",
+      "9th Phase JP Nagar",
+      "Akshaya Nagar",
+      "Ambalipura",
+      "Ambedkar Nagar",
+      "Anandapura",
+      "Ananth Nagar",
+      "Anekal",
+      "Attibele",
+      "BTM 2nd Stage",
+      "Babusapalaya",
+      "Balagere",
+      "Banashankari",
+      "Bannerghatta Road",
+      "Basavangudi",
+      "Begur Road",
+      "Bellandur",
+      "Bhoganhalli",
+      "Bisuvanahalli",
+      "Bommanahalli",
+      "Bommasandra",
+      "Bommasandra Industrial Area",
+      "Brookefield",
+      "Budigere",
+      "CV Raman Nagar",
+      "Chandapura",
+      "Channasandra",
+      "Choodasandra",
+      "Devanahalli",
+      "Dodda Nekkundi",
+      "Doddathoguru",
+      "Electronic City",
+      "Electronic City Phase II",
+      "Electronics City Phase 1",
+      "Frazer Town",
+      "Gottigere",
+      "Green Glen Layout",
+      "Gubbalala",
+      "Gunjur",
+      "HSR Layout",
+      "Haralur Road",
+      "Harlur",
+      "Hebbal",
+      "Hebbal Kempapura",
+      "Hegde Nagar",
+      "Hennur",
+      "Hennur Road",
+      "Hoodi",
+      "Horamavu Agara",
+      "Hormavu",
+      "Hosa Road",
+      "Hosakerehalli",
+      "Hosur Road",
+      "Hulimavu",
+      "Iblur Village",
+      "Indira Nagar",
+      "JP Nagar",
+      "Jakkur",
+      "Jalahalli",
+      "Jigani",
+      "KR Puram",
+      "Kadugodi",
+      "Kaggadasapura",
+      "Kalena Agrahara",
+      "Kammasandra",
+      "Kanakapura",
+      "Kanakpura Road",
+      "Kasavanhalli",
+      "Kengeri",
+      "Kengeri Satellite Town",
+      "Kodichikkanahalli",
+      "Kogilu",
+      "Koramangala",
+      "Kothannur",
+      "Kothanur",
+      "Kudlu",
+      "Kudlu Gate",
+      "Kundalahalli",
+      "Lakshminarayana Pura",
+      "Lingadheeranahalli",
+      "Magadi Road",
+      "Mahadevpura",
+      "Malleshwaram",
+      "Marathahalli",
+      "Margondanahalli",
+      "Mysore Road",
+      "Nagarbhavi",
+      "Old Airport Road",
+      "Old Madras Road",
+      "Padmanabhanagar",
+      "Panathur",
+      "R.T. Nagar",
+      "Rachenahalli",
+      "Raja Rajeshwari Nagar",
+      "Rajaji Nagar",
+      "Ramagondanahalli",
+      "Ramamurthy Nagar",
+      "Sahakara Nagar",
+      "Sarjapur",
+      "Sarjapur  Road",
+      "Singasandra",
+      "Somasundara Palya",
+      "Sonnenahalli",
+      "Subramanyapura",
+      "TC Palaya",
+      "Talaghattapura",
+      "Thanisandra",
+      "Thigalarapalya",
+      "Tumkur Road",
+      "Uttarahalli",
+      "Varthur",
+      "Vidyaranyapura",
+      "Vijayanagar",
+      "Vittasandra",
+      "Whitefield",
+      "Yelahanka",
+      "Yelahanka New Town",
+      "Yeshwanthpur",
+      "Other / not listed"
+    ],
+    "area_types": [
+      "Built-up  Area",
+      "Carpet  Area",
+      "Plot  Area",
+      "Super built-up  Area",
+      "Other / not listed"
+    ]
+  },
+  "form_defaults": {
+    "total_sqft": 1299.0,
+    "bhk": 3,
+    "bath": 2,
+    "balcony": 2,
+    "location": "Whitefield",
+    "area_type": "Super built-up  Area"
+  },
+  "limitation_note": "Covers Bengaluru listings only (converted from INR Lakhs to full INR). Listing prices are asking prices, not government-registered sale deeds, and do not represent Mumbai, Delhi, Hyderabad, or other Indian cities."
+}

@@ -1,0 +1,62 @@
+{
+  "IN": {
+    "code": "IN",
+    "name": "India",
+    "currency": "INR",
+    "rows": 12568,
+    "selected_model": "Random Forest",
+    "test_mae": 3076515.02,
+    "test_rmse": 7904961.45,
+    "test_r2": 0.6242
+  },
+  "GB": {
+    "code": "GB",
+    "name": "United Kingdom",
+    "currency": "GBP",
+    "rows": 40000,
+    "selected_model": "HistGradientBoosting",
+    "test_mae": 106719.88,
+    "test_rmse": 212995.14,
+    "test_r2": 0.4526
+  },
+  "AU": {
+    "code": "AU",
+    "name": "Australia",
+    "currency": "AUD",
+    "rows": 13573,
+    "selected_model": "HistGradientBoosting",
+    "test_mae": 162334.5,
+    "test_rmse": 260216.43,
+    "test_r2": 0.8265
+  },
+  "FR": {
+    "code": "FR",
+    "name": "France",
+    "currency": "EUR",
+    "rows": 35000,
+    "selected_model": "HistGradientBoosting",
+    "test_mae": 81340.12,
+    "test_rmse": 158042.66,
+    "test_r2": 0.7837
+  },
+  "AE": {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "currency": "AED",
+    "rows": 40000,
+    "selected_model": "HistGradientBoosting",
+    "test_mae": 279648.44,
+    "test_rmse": 611748.48,
+    "test_r2": 0.86
+  },
+  "SG": {
+    "code": "SG",
+    "name": "Singapore",
+    "currency": "SGD",
+    "rows": 15000,
+    "selected_model": "HistGradientBoosting",
+    "test_mae": 39310.54,
+    "test_rmse": 57388.66,
+    "test_r2": 0.9378
+  }
+}

@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #202522;
+  background: #f8f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --forest: #244b3c;
+  --forest-deep: #173a2e;
+  --forest-soft: #e8eee8;
+  --sage: #dce5dc;
+  --ink: #202522;
+  --body: #4d5750;
+  --muted: #646b65;
+  --paper: #f8f7f3;
+  --surface: #ffffff;
+  --surface-soft: #f2f0ea;
+  --line: #e2dfd7;
+  --warning: #80520f;
+  --error: #9f332b;
+  --serif: "Manrope", "DM Sans", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+::selection {
+  background: #dce6de;
+  color: var(--forest-deep);
+}
+
+:focus-visible {
+  outline: 3px solid #7d9b85;
+  outline-offset: 2px;
+}
+
+.font-editorial,
+h1,
+h2,
+h3,
+.brand-name {
+  font-family: var(--serif);
+}

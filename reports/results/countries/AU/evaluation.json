@@ -1,0 +1,373 @@
+{
+  "country_code": "AU",
+  "country_name": "Australia",
+  "currency": "AUD",
+  "market_scope": "Melbourne, Victoria",
+  "dataset": {
+    "source": "Melbourne Housing Snapshot (Domain.com.au weekly auction results, mirrored CSV)",
+    "url": "https://www.kaggle.com/datasets/dansbecker/melbourne-housing-snapshot",
+    "license": "CC BY-NC-SA 4.0 (original Anthony Pino compilation)",
+    "rows": 13573,
+    "train_rows": 9501,
+    "validation_rows": 2036,
+    "test_rows": 2036,
+    "predictor_count": 10,
+    "target_currency": "AUD",
+    "target_median": 902500.0,
+    "target_min": 131000.0,
+    "target_max": 5800000.0
+  },
+  "model_selection": {
+    "selected_model": "HistGradientBoosting",
+    "selection_metric": "lowest validation RMSE (log1p target transformed back to local currency)",
+    "candidates": [
+      "Ridge Regression",
+      "HistGradientBoosting",
+      "Random Forest",
+      "Extra Trees"
+    ],
+    "reproducible_random_state": 42,
+    "numeric_features": [
+      "Distance",
+      "Rooms",
+      "Bathroom",
+      "Car",
+      "Landsize",
+      "BuildingArea",
+      "YearBuilt"
+    ],
+    "categorical_features": [
+      "Suburb",
+      "Regionname",
+      "Type"
+    ]
+  },
+  "metrics": {
+    "mae": 162334.50347112076,
+    "rmse": 260216.42506107147,
+    "r2": 0.8264659137974872,
+    "rmsle": 0.19842551953797025
+  },
+  "metrics_label": "Untouched 15% held-out test set metrics",
+  "final_holdout": {
+    "status": "available",
+    "metrics": {
+      "mae": 162334.50347112076,
+      "rmse": 260216.42506107147,
+      "r2": 0.8264659137974872,
+      "rmsle": 0.19842551953797025
+    },
+    "reason": "Evaluated once on an untouched 15% test split (2,036 rows) separated before preprocessing and model selection."
+  },
+  "comparison": [
+    {
+      "model": "HistGradientBoosting",
+      "validation_rmse": 272504.646919389,
+      "validation_mae": 165824.17787475095,
+      "validation_r2": 0.8199511469584875,
+      "validation_rmsle": 0.19336027888608665
+    },
+    {
+      "model": "Random Forest",
+      "validation_rmse": 291367.9608137845,
+      "validation_mae": 177548.64588996043,
+      "validation_r2": 0.7941617300288294,
+      "validation_rmsle": 0.20616154498230504
+    },
+    {
+      "model": "Extra Trees",
+      "validation_rmse": 302592.1331764604,
+      "validation_mae": 180938.38265477918,
+      "validation_r2": 0.7779975332558051,
+      "validation_rmsle": 0.2096688235974564
+    },
+    {
+      "model": "Ridge Regression",
+      "validation_rmse": 352526.69664958847,
+      "validation_mae": 214204.66702986273,
+      "validation_r2": 0.6986809725779657,
+      "validation_rmsle": 0.2517974654034338
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Distance",
+      "importance_mean": 232545.57828106987,
+      "importance_std": 3946.267992120092
+    },
+    {
+      "feature": "Regionname",
+      "importance_mean": 184370.4377087052,
+      "importance_std": 4090.974002469451
+    },
+    {
+      "feature": "Type",
+      "importance_mean": 117513.19189145317,
+      "importance_std": 5813.736424872381
+    },
+    {
+      "feature": "Landsize",
+      "importance_mean": 88400.44459121171,
+      "importance_std": 9589.136884569996
+    },
+    {
+      "feature": "Rooms",
+      "importance_mean": 60251.26368541669,
+      "importance_std": 8294.89999908438
+    },
+    {
+      "feature": "Suburb",
+      "importance_mean": 40209.675848506566,
+      "importance_std": 1898.8471690257925
+    },
+    {
+      "feature": "Bathroom",
+      "importance_mean": 34195.53628478052,
+      "importance_std": 4803.818594060599
+    },
+    {
+      "feature": "BuildingArea",
+      "importance_mean": 27302.577023457474,
+      "importance_std": 1336.6754144558838
+    },
+    {
+      "feature": "YearBuilt",
+      "importance_mean": 12805.984884368583,
+      "importance_std": 3758.6274570088895
+    },
+    {
+      "feature": "Car",
+      "importance_mean": 7312.069150720854,
+      "importance_std": 1993.568274050565
+    }
+  ],
+  "feature_importance_note": "Permutation importance (negative RMSE) computed on a 1,500-row subsample of the untouched test split.",
+  "diagnostics": {
+    "source": "Untouched 15% test-set diagnostics (held out from training and model selection).",
+    "actual_vs_predicted_by_quintile": [
+      {
+        "price_quintile": 1,
+        "count": 412,
+        "actual_mean": 474733.27669902914,
+        "predicted_mean": 525999.4081095208,
+        "mean_actual_minus_predicted": -51266.13141049162,
+        "mean_absolute_error": 75833.31350904207
+      },
+      {
+        "price_quintile": 2,
+        "count": 403,
+        "actual_mean": 708454.8387096775,
+        "predicted_mean": 745267.2513244901,
+        "mean_actual_minus_predicted": -36812.41261481255,
+        "mean_absolute_error": 96634.59552937295
+      },
+      {
+        "price_quintile": 3,
+        "count": 409,
+        "actual_mean": 922951.1002444988,
+        "predicted_mean": 947308.0749477809,
+        "mean_actual_minus_predicted": -24356.974703282285,
+        "mean_absolute_error": 121336.90534144167
+      },
+      {
+        "price_quintile": 4,
+        "count": 405,
+        "actual_mean": 1259387.1604938272,
+        "predicted_mean": 1232522.0731102594,
+        "mean_actual_minus_predicted": 26865.087383567767,
+        "mean_absolute_error": 170382.52979040638
+      },
+      {
+        "price_quintile": 5,
+        "count": 407,
+        "actual_mean": 2067481.8181818181,
+        "predicted_mean": 1865603.4070942183,
+        "mean_actual_minus_predicted": 201878.41108760002,
+        "mean_absolute_error": 348143.15246529476
+      }
+    ],
+    "residual_summary": {
+      "definition": "actual price minus predicted price",
+      "mean": 23146.278302781775,
+      "median": 2112.960958832671,
+      "underprediction_fraction": 0.5078585461689588,
+      "quantiles": [
+        {
+          "percentile": 0.05,
+          "residual": -315255.94176856277
+        },
+        {
+          "percentile": 0.25,
+          "residual": -95709.69654682415
+        },
+        {
+          "percentile": 0.5,
+          "residual": 2112.960958832671
+        },
+        {
+          "percentile": 0.75,
+          "residual": 105229.45581915998
+        },
+        {
+          "percentile": 0.95,
+          "residual": 440685.644286099
+        }
+      ]
+    }
+  },
+  "form_options": {
+    "suburbs": [
+      "Abbotsford",
+      "Aberfeldie",
+      "Airport West",
+      "Albert Park",
+      "Albion",
+      "Altona",
+      "Altona North",
+      "Armadale",
+      "Ascot Vale",
+      "Ashburton",
+      "Ashwood",
+      "Avondale Heights",
+      "Balwyn",
+      "Balwyn North",
+      "Bentleigh",
+      "Bentleigh East",
+      "Box Hill",
+      "Braybrook",
+      "Brighton",
+      "Brighton East",
+      "Brunswick",
+      "Brunswick East",
+      "Brunswick West",
+      "Bulleen",
+      "Bundoora",
+      "Burwood",
+      "Camberwell",
+      "Canterbury",
+      "Carlton",
+      "Carlton North",
+      "Carnegie",
+      "Caulfield North",
+      "Caulfield South",
+      "Chadstone",
+      "Cheltenham",
+      "Clifton Hill",
+      "Coburg",
+      "Coburg North",
+      "Collingwood",
+      "Craigieburn",
+      "Doncaster",
+      "Doncaster East",
+      "Elsternwick",
+      "Elwood",
+      "Epping",
+      "Essendon",
+      "Fairfield",
+      "Fawkner",
+      "Fitzroy",
+      "Fitzroy North",
+      "Flemington",
+      "Footscray",
+      "Glen Iris",
+      "Glen Waverley",
+      "Glenroy",
+      "Greensborough",
+      "Hadfield",
+      "Hampton",
+      "Hawthorn",
+      "Hawthorn East",
+      "Heidelberg",
+      "Heidelberg Heights",
+      "Heidelberg West",
+      "Hoppers Crossing",
+      "Hughesdale",
+      "Ivanhoe",
+      "Keilor East",
+      "Kensington",
+      "Kew",
+      "Kew East",
+      "Lalor",
+      "Maidstone",
+      "Malvern",
+      "Malvern East",
+      "Maribyrnong",
+      "Melbourne",
+      "Middle Park",
+      "Mill Park",
+      "Mitcham",
+      "Moonee Ponds",
+      "Moorabbin",
+      "Mount Waverley",
+      "Murrumbeena",
+      "Newport",
+      "Niddrie",
+      "North Melbourne",
+      "Northcote",
+      "Oak Park",
+      "Oakleigh",
+      "Oakleigh South",
+      "Ormond",
+      "Parkville",
+      "Pascoe Vale",
+      "Port Melbourne",
+      "Prahran",
+      "Preston",
+      "Reservoir",
+      "Richmond",
+      "Rosanna",
+      "Seddon",
+      "South Melbourne",
+      "South Yarra",
+      "Southbank",
+      "St Kilda",
+      "Strathmore",
+      "Sunbury",
+      "Sunshine",
+      "Sunshine North",
+      "Sunshine West",
+      "Surrey Hills",
+      "Templestowe Lower",
+      "Thornbury",
+      "Toorak",
+      "Viewbank",
+      "Watsonia",
+      "Werribee",
+      "West Footscray",
+      "Williamstown",
+      "Windsor",
+      "Yarraville",
+      "Other / not listed"
+    ],
+    "regions": [
+      "Eastern Metropolitan",
+      "Eastern Victoria",
+      "Northern Metropolitan",
+      "Northern Victoria",
+      "South-Eastern Metropolitan",
+      "Southern Metropolitan",
+      "Western Metropolitan",
+      "Western Victoria",
+      "Other / not listed"
+    ],
+    "property_types": [
+      "h",
+      "t",
+      "u",
+      "Other / not listed"
+    ]
+  },
+  "form_defaults": {
+    "Distance": 9.2,
+    "Rooms": 3,
+    "Bathroom": 1,
+    "Car": 2,
+    "Landsize": 429.0,
+    "BuildingArea": 126.0,
+    "YearBuilt": 1970,
+    "Suburb": "Reservoir",
+    "Regionname": "Southern Metropolitan",
+    "Type": "h"
+  },
+  "limitation_note": "Covers historical Melbourne metropolitan auction/sale records (2016\u20132017). Does not represent Sydney, Brisbane, Perth, or current Australian market prices."
+}

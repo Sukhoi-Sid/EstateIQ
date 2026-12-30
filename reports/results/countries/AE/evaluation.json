@@ -1,0 +1,299 @@
+{
+  "country_code": "AE",
+  "country_name": "United Arab Emirates",
+  "currency": "AED",
+  "market_scope": "Dubai (DLD Registered Sales)",
+  "dataset": {
+    "source": "Dubai Land Department (DLD) Sales Transactions via Dubai Pulse",
+    "url": "https://huggingface.co/datasets/dubairealestatedata/dubai-real-estate-sales-transactions",
+    "license": "Dubai Open Data Licence",
+    "rows": 40000,
+    "train_rows": 28000,
+    "validation_rows": 6000,
+    "test_rows": 6000,
+    "predictor_count": 7,
+    "target_currency": "AED",
+    "target_median": 1329120.0,
+    "target_min": 150000.0,
+    "target_max": 39685888.0
+  },
+  "model_selection": {
+    "selected_model": "HistGradientBoosting",
+    "selection_metric": "lowest validation RMSE (log1p target transformed back to local currency)",
+    "candidates": [
+      "Ridge Regression",
+      "HistGradientBoosting",
+      "Random Forest",
+      "Extra Trees"
+    ],
+    "reproducible_random_state": 42,
+    "numeric_features": [
+      "area_sqm",
+      "rooms_bucket",
+      "sale_year"
+    ],
+    "categorical_features": [
+      "area_name_en",
+      "property_type_label",
+      "reg_type_label",
+      "has_parking"
+    ]
+  },
+  "metrics": {
+    "mae": 279648.4376709594,
+    "rmse": 611748.4750210849,
+    "r2": 0.8600039409889513,
+    "rmsle": 0.1912557948932195
+  },
+  "metrics_label": "Untouched 15% held-out test set metrics",
+  "final_holdout": {
+    "status": "available",
+    "metrics": {
+      "mae": 279648.4376709594,
+      "rmse": 611748.4750210849,
+      "r2": 0.8600039409889513,
+      "rmsle": 0.1912557948932195
+    },
+    "reason": "Evaluated once on an untouched 15% test split (6,000 rows) separated before preprocessing and model selection."
+  },
+  "comparison": [
+    {
+      "model": "HistGradientBoosting",
+      "validation_rmse": 656942.9807345304,
+      "validation_mae": 290104.81790381274,
+      "validation_r2": 0.8615370701433394,
+      "validation_rmsle": 0.19241864767268088
+    },
+    {
+      "model": "Extra Trees",
+      "validation_rmse": 745040.5303058192,
+      "validation_mae": 334301.5371910664,
+      "validation_r2": 0.8219106446791997,
+      "validation_rmsle": 0.23279574880949783
+    },
+    {
+      "model": "Random Forest",
+      "validation_rmse": 771065.5576899691,
+      "validation_mae": 330315.07746929536,
+      "validation_r2": 0.8092516577781907,
+      "validation_rmsle": 0.2237895083615199
+    },
+    {
+      "model": "Ridge Regression",
+      "validation_rmse": 920839.7227132878,
+      "validation_mae": 383775.52979124704,
+      "validation_r2": 0.7279515508843941,
+      "validation_rmsle": 0.24807363321086542
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "area_sqm",
+      "importance_mean": 1107234.6095804255,
+      "importance_std": 41985.50320909297
+    },
+    {
+      "feature": "area_name_en",
+      "importance_mean": 516662.4474849956,
+      "importance_std": 14623.979191079667
+    },
+    {
+      "feature": "rooms_bucket",
+      "importance_mean": 211184.69142099787,
+      "importance_std": 9189.525811304196
+    },
+    {
+      "feature": "reg_type_label",
+      "importance_mean": 177838.82942240287,
+      "importance_std": 7252.220339377681
+    },
+    {
+      "feature": "property_type_label",
+      "importance_mean": 82320.28211366697,
+      "importance_std": 2365.8366277840787
+    },
+    {
+      "feature": "sale_year",
+      "importance_mean": 59890.08837861766,
+      "importance_std": 12656.836304982282
+    },
+    {
+      "feature": "has_parking",
+      "importance_mean": 0.0,
+      "importance_std": 761.9944192726757
+    }
+  ],
+  "feature_importance_note": "Permutation importance (negative RMSE) computed on a 1,500-row subsample of the untouched test split.",
+  "diagnostics": {
+    "source": "Untouched 15% test-set diagnostics (held out from training and model selection).",
+    "actual_vs_predicted_by_quintile": [
+      {
+        "price_quintile": 1,
+        "count": 1200,
+        "actual_mean": 584476.3516666667,
+        "predicted_mean": 627649.077794246,
+        "mean_actual_minus_predicted": -43172.7261275794,
+        "mean_absolute_error": 75371.70423168
+      },
+      {
+        "price_quintile": 2,
+        "count": 1200,
+        "actual_mean": 920965.4058333334,
+        "predicted_mean": 960366.870998811,
+        "mean_actual_minus_predicted": -39401.465165477595,
+        "mean_absolute_error": 127638.11760965722
+      },
+      {
+        "price_quintile": 3,
+        "count": 1201,
+        "actual_mean": 1319853.5903413822,
+        "predicted_mean": 1328316.3723010323,
+        "mean_actual_minus_predicted": -8462.781959650138,
+        "mean_absolute_error": 168308.33317557248
+      },
+      {
+        "price_quintile": 4,
+        "count": 1199,
+        "actual_mean": 2016913.5229357798,
+        "predicted_mean": 2016482.4890448442,
+        "mean_actual_minus_predicted": 431.03389093592557,
+        "mean_absolute_error": 278883.8130405321
+      },
+      {
+        "price_quintile": 5,
+        "count": 1200,
+        "actual_mean": 4178575.319166667,
+        "predicted_mean": 3828562.77338105,
+        "mean_actual_minus_predicted": 350012.5457856162,
+        "mean_absolute_error": 748132.3665305759
+      }
+    ],
+    "residual_summary": {
+      "definition": "actual price minus predicted price",
+      "mean": 51879.83898212723,
+      "median": 1027.0175527116517,
+      "underprediction_fraction": 0.5035,
+      "quantiles": [
+        {
+          "percentile": 0.05,
+          "residual": -523500.3504831047
+        },
+        {
+          "percentile": 0.25,
+          "residual": -116714.7090271661
+        },
+        {
+          "percentile": 0.5,
+          "residual": 1027.0175527116517
+        },
+        {
+          "percentile": 0.75,
+          "residual": 132116.9870566156
+        },
+        {
+          "percentile": 0.95,
+          "residual": 739894.0227914816
+        }
+      ]
+    }
+  },
+  "form_options": {
+    "areas": [
+      "Al Barsha First",
+      "Al Barsha South Fifth",
+      "Al Barsha South Fourth",
+      "Al Barshaa South Second",
+      "Al Barshaa South Third",
+      "Al Goze Fourth",
+      "Al Hebiah Fifth",
+      "Al Hebiah First",
+      "Al Hebiah Fourth",
+      "Al Hebiah Second",
+      "Al Hebiah Sixth",
+      "Al Hebiah Third",
+      "Al Jadaf",
+      "Al Khairan First",
+      "Al Kheeran",
+      "Al Kifaf",
+      "Al Merkadh",
+      "Al Qusais Industrial Fifth",
+      "Al Safouh First",
+      "Al Safouh Second",
+      "Al Satwa",
+      "Al Thanayah Fourth",
+      "Al Thanyah Fifth",
+      "Al Thanyah First",
+      "Al Thanyah Third",
+      "Al Warsan First",
+      "Al Wasl",
+      "Al Yelayiss 1",
+      "Al Yelayiss 2",
+      "Al Yufrah 1",
+      "Bukadra",
+      "Burj Khalifa",
+      "Business Bay",
+      "Dubai Investment Park First",
+      "Dubai Investment Park Second",
+      "Hadaeq Sheikh Mohammed Bin Rashid",
+      "Jabal Ali",
+      "Jabal Ali First",
+      "Jabal Ali Industrial Second",
+      "Jumeirah First",
+      "Madinat Al Mataar",
+      "Madinat Dubai Almelaheyah",
+      "Madinat Hind 4",
+      "Marsa Dubai",
+      "Me'Aisem First",
+      "Mirdif",
+      "Muhaisanah First",
+      "Nad Al Hamar",
+      "Nad Al Shiba",
+      "Nad Al Shiba First",
+      "Nadd Hessa",
+      "Palm Deira",
+      "Palm Jabal Ali",
+      "Palm Jumeirah",
+      "Ras Al Khor Industrial First",
+      "Saih Shuaib 1",
+      "Saih Shuaib 2",
+      "Trade Center First",
+      "Trade Center Second",
+      "Um Suqaim Third",
+      "Wadi Al Safa 2",
+      "Wadi Al Safa 3",
+      "Wadi Al Safa 4",
+      "Wadi Al Safa 5",
+      "Wadi Al Safa 6",
+      "Wadi Al Safa 7",
+      "Warsan Fourth",
+      "Zaabeel First",
+      "Zaabeel Second",
+      "Other / not listed"
+    ],
+    "property_types": [
+      "Unit",
+      "Villa",
+      "Other / not listed"
+    ],
+    "reg_types": [
+      "Off-Plan",
+      "Ready",
+      "Other / not listed"
+    ],
+    "parking_options": [
+      "No",
+      "Yes",
+      "Other / not listed"
+    ]
+  },
+  "form_defaults": {
+    "area_sqm": 75.0,
+    "rooms_bucket": 1,
+    "sale_year": 2025,
+    "area_name_en": "Al Barsha South Fourth",
+    "property_type_label": "Unit",
+    "reg_type_label": "Off-Plan",
+    "has_parking": "Yes"
+  },
+  "limitation_note": "Covers Dubai Land Department registered residential sales (2024\u20132026 complete Unit/Villa records, quality_flags = 0). Does not represent Abu Dhabi, Sharjah, or other Emirates."
+}

@@ -1,0 +1,177 @@
+{
+  "dataset": {
+    "source": "OpenML 42165 checksum-verified Kaggle training mirror",
+    "rows": 1460,
+    "predictor_count": 80,
+    "target": "SalePrice",
+    "kaggle_test_csv_used": false
+  },
+  "model_selection": {
+    "candidates": [
+      "ElasticNet",
+      "Lasso Regression",
+      "Ridge Regression",
+      "Gradient Boosting",
+      "HistGradientBoosting",
+      "Random Forest"
+    ],
+    "selected_model": "HistGradientBoosting",
+    "selection_metric": "lowest mean 3-fold CV RMSE",
+    "best_parameters": {
+      "regressor__estimator__l2_regularization": 0.004207988669606638,
+      "regressor__estimator__learning_rate": 0.027386388058464273,
+      "regressor__estimator__max_iter": 187,
+      "regressor__estimator__max_leaf_nodes": 15,
+      "regressor__estimator__min_samples_leaf": 13
+    },
+    "hyperparameter_search_iterations_per_model": 5,
+    "reproducible_random_state": 42
+  },
+  "tuned_cross_validation": {
+    "folds": 3,
+    "metrics_on_out_of_fold_predictions": {
+      "mae": 16071.118285665878,
+      "rmse": 29476.79482135197,
+      "r2": 0.8622307659149225,
+      "rmsle": 0.13557431785458496
+    },
+    "status": "development estimate; not a final holdout score",
+    "selection_bias_note": "Candidate and parameter selection used the same labeled dataset and CV protocol. These OOF diagnostics are exploratory and may be optimistic; they are not an untouched final test."
+  },
+  "baseline_comparison": {
+    "model": "HistGradientBoosting",
+    "phase4_holdout_rmse": 30156.157493308197,
+    "phase4_cv_rmse_mean": 27880.49332380673,
+    "phase5_baseline_same_cv": {
+      "rmse_mean": 29718.577236071113,
+      "rmse_std": 5856.637405439975,
+      "train_rmse_mean": 9778.039322397788
+    },
+    "phase5_tuned_search_cv_rmse_mean": 29097.343432328158,
+    "phase5_tuned_search_cv_rmse_std": 4689.80426943696,
+    "comparison_note": "The Phase 5 baseline and tuned CV use the same three folds. Phase 4 scores use a different split/fold design and are included only as historical context."
+  },
+  "final_holdout_evaluation": {
+    "status": "unavailable",
+    "metrics": null,
+    "reason": "All 1,460 available labeled rows participated in Phase 4 model fitting, cross-validation, or validation-based model selection. No untouched labeled holdout remains. Kaggle test.csv has no SalePrice labels and was not used. A genuinely independent labeled dataset is required for final holdout metrics."
+  },
+  "systematic_error_analysis": {
+    "residual_definition": "actual SalePrice minus out-of-fold prediction",
+    "mean_residual": 1267.3510403074554,
+    "median_residual": 601.9568594749653,
+    "underprediction_fraction": 0.5212328767123288,
+    "residual_quantiles": {
+      "0.05": -31000.464601427095,
+      "0.25": -9139.222835788074,
+      "0.5": 601.9568594749653,
+      "0.75": 10595.774359345407,
+      "0.95": 36115.895742515684
+    },
+    "by_actual_price_quintile": [
+      {
+        "count": 295,
+        "actual_mean": 100760.70169491526,
+        "predicted_mean": 107342.79412913219,
+        "mean_actual_minus_predicted": -6582.092434216938,
+        "mean_absolute_error": 12528.916645805144,
+        "price_quintile": 1
+      },
+      {
+        "count": 294,
+        "actual_mean": 135884.31632653062,
+        "predicted_mean": 137276.80438918885,
+        "mean_actual_minus_predicted": -1392.488062658246,
+        "mean_absolute_error": 9491.31293228575,
+        "price_quintile": 2
+      },
+      {
+        "count": 287,
+        "actual_mean": 163442.83275261323,
+        "predicted_mean": 163767.60184957145,
+        "mean_actual_minus_predicted": -324.76909695819865,
+        "mean_absolute_error": 12110.540000031586,
+        "price_quintile": 3
+      },
+      {
+        "count": 295,
+        "actual_mean": 201158.6,
+        "predicted_mean": 200731.95336297882,
+        "mean_actual_minus_predicted": 426.64663702117167,
+        "mean_absolute_error": 14883.924200192387,
+        "price_quintile": 4
+      },
+      {
+        "count": 289,
+        "actual_mean": 305261.8339100346,
+        "predicted_mean": 290836.95761152194,
+        "mean_actual_minus_predicted": 14424.876298512676,
+        "mean_absolute_error": 31525.51441315513,
+        "price_quintile": 5
+      }
+    ]
+  },
+  "feature_importance": {
+    "method": "permutation importance with negative RMSE scoring",
+    "computed_on": "all labeled training rows used to refit the selected model",
+    "interpretation": "In-sample descriptive importance only; not an independent holdout analysis.",
+    "top_features": [
+      {
+        "feature": "OverallQual",
+        "importance_mean": 27198.992714487842,
+        "importance_std": 955.2287931080843
+      },
+      {
+        "feature": "GrLivArea",
+        "importance_mean": 21717.82173031483,
+        "importance_std": 614.0529733920929
+      },
+      {
+        "feature": "TotalBsmtSF",
+        "importance_mean": 16442.796655002876,
+        "importance_std": 456.46965108763305
+      },
+      {
+        "feature": "GarageCars",
+        "importance_mean": 4974.712652146191,
+        "importance_std": 284.74031277350684
+      },
+      {
+        "feature": "YearRemodAdd",
+        "importance_mean": 4159.717730845373,
+        "importance_std": 215.90569787560258
+      },
+      {
+        "feature": "FullBath",
+        "importance_mean": 3064.2521277547794,
+        "importance_std": 381.532236734816
+      },
+      {
+        "feature": "LotArea",
+        "importance_mean": 3059.915232157843,
+        "importance_std": 197.0154487251345
+      },
+      {
+        "feature": "BsmtFullBath",
+        "importance_mean": 2034.4101134942132,
+        "importance_std": 158.25263079300885
+      },
+      {
+        "feature": "BsmtFinSF1",
+        "importance_mean": 1952.2198521107252,
+        "importance_std": 166.8107256314855
+      },
+      {
+        "feature": "BsmtExposure",
+        "importance_mean": 1739.5715516380885,
+        "importance_std": 130.8484979701743
+      }
+    ]
+  },
+  "artifacts": {
+    "selected_model": "models\\tuned_best_model.joblib",
+    "hyperparameter_search": "reports\\results\\hyperparameter_search.csv",
+    "feature_importance": "reports\\results\\feature_importance.csv",
+    "figures_directory": "reports\\figures"
+  }
+}

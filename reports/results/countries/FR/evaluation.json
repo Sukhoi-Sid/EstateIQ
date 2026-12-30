@@ -1,0 +1,347 @@
+{
+  "country_code": "FR",
+  "country_name": "France",
+  "currency": "EUR",
+  "market_scope": "Paris, Lyon, Bordeaux & Toulouse (DVF 2024)",
+  "dataset": {
+    "source": "French DGFiP DVF (Demandes de valeurs foncieres) 2024 \u2014 Depts 75, 69, 33, 31",
+    "url": "https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/",
+    "license": "Etalab Open Licence 2.0",
+    "rows": 35000,
+    "train_rows": 24500,
+    "validation_rows": 5250,
+    "test_rows": 5250,
+    "predictor_count": 7,
+    "target_currency": "EUR",
+    "target_median": 264173.0,
+    "target_min": 35000.0,
+    "target_max": 3933200.0
+  },
+  "model_selection": {
+    "selected_model": "HistGradientBoosting",
+    "selection_metric": "lowest validation RMSE (log1p target transformed back to local currency)",
+    "candidates": [
+      "Ridge Regression",
+      "HistGradientBoosting",
+      "Random Forest",
+      "Extra Trees"
+    ],
+    "reproducible_random_state": 42,
+    "numeric_features": [
+      "surface_reelle_bati",
+      "nombre_pieces_principales",
+      "surface_terrain",
+      "sale_month"
+    ],
+    "categorical_features": [
+      "code_departement",
+      "nom_commune",
+      "type_local"
+    ]
+  },
+  "metrics": {
+    "mae": 81340.12174976795,
+    "rmse": 158042.65856342422,
+    "r2": 0.7836705558096504,
+    "rmsle": 0.3186221624395314
+  },
+  "metrics_label": "Untouched 15% held-out test set metrics",
+  "final_holdout": {
+    "status": "available",
+    "metrics": {
+      "mae": 81340.12174976795,
+      "rmse": 158042.65856342422,
+      "r2": 0.7836705558096504,
+      "rmsle": 0.3186221624395314
+    },
+    "reason": "Evaluated once on an untouched 15% test split (5,250 rows) separated before preprocessing and model selection."
+  },
+  "comparison": [
+    {
+      "model": "HistGradientBoosting",
+      "validation_rmse": 141165.19458201263,
+      "validation_mae": 78184.70942829989,
+      "validation_r2": 0.8198975880809571,
+      "validation_rmsle": 0.31829008860496216
+    },
+    {
+      "model": "Extra Trees",
+      "validation_rmse": 149092.6490465961,
+      "validation_mae": 81552.13911391431,
+      "validation_r2": 0.7991014837624201,
+      "validation_rmsle": 0.3318780200617198
+    },
+    {
+      "model": "Random Forest",
+      "validation_rmse": 151477.03220334463,
+      "validation_mae": 83798.15504945826,
+      "validation_r2": 0.7926243109725489,
+      "validation_rmsle": 0.3374406242245265
+    },
+    {
+      "model": "Ridge Regression",
+      "validation_rmse": 312963.1558495809,
+      "validation_mae": 105920.69750345933,
+      "validation_r2": 0.11478107191231968,
+      "validation_rmsle": 0.3716188988036213
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "code_departement",
+      "importance_mean": 237671.7434551819,
+      "importance_std": 5446.646615090277
+    },
+    {
+      "feature": "surface_reelle_bati",
+      "importance_mean": 226952.2914297403,
+      "importance_std": 5681.229899779324
+    },
+    {
+      "feature": "nom_commune",
+      "importance_mean": 43497.1497900149,
+      "importance_std": 2375.2789127712035
+    },
+    {
+      "feature": "surface_terrain",
+      "importance_mean": 40789.107148547526,
+      "importance_std": 3817.5237701285128
+    },
+    {
+      "feature": "type_local",
+      "importance_mean": 6040.728877439215,
+      "importance_std": 1137.479537561632
+    },
+    {
+      "feature": "nombre_pieces_principales",
+      "importance_mean": 3191.3858907543254,
+      "importance_std": 464.3533406524055
+    },
+    {
+      "feature": "sale_month",
+      "importance_mean": 0.0,
+      "importance_std": 846.761995005124
+    }
+  ],
+  "feature_importance_note": "Permutation importance (negative RMSE) computed on a 1,500-row subsample of the untouched test split.",
+  "diagnostics": {
+    "source": "Untouched 15% test-set diagnostics (held out from training and model selection).",
+    "actual_vs_predicted_by_quintile": [
+      {
+        "price_quintile": 1,
+        "count": 1061,
+        "actual_mean": 116095.15991517437,
+        "predicted_mean": 151751.6832121564,
+        "mean_actual_minus_predicted": -35656.523296982064,
+        "mean_absolute_error": 42399.211331019025
+      },
+      {
+        "price_quintile": 2,
+        "count": 1044,
+        "actual_mean": 189036.16269157088,
+        "predicted_mean": 209310.7552302922,
+        "mean_actual_minus_predicted": -20274.592538721325,
+        "mean_absolute_error": 45017.26907063998
+      },
+      {
+        "price_quintile": 3,
+        "count": 1045,
+        "actual_mean": 267107.9536363637,
+        "predicted_mean": 264782.6131393656,
+        "mean_actual_minus_predicted": 2325.340496997966,
+        "mean_absolute_error": 53421.37060468814
+      },
+      {
+        "price_quintile": 4,
+        "count": 1050,
+        "actual_mean": 381573.4561619048,
+        "predicted_mean": 359630.37588428974,
+        "mean_actual_minus_predicted": 21943.08027761505,
+        "mean_absolute_error": 73010.65819954261
+      },
+      {
+        "price_quintile": 5,
+        "count": 1050,
+        "actual_mean": 868851.8750095238,
+        "predicted_mean": 747305.0534353504,
+        "mean_actual_minus_predicted": 121546.82157417353,
+        "mean_absolute_error": 192919.54634562245
+      }
+    ],
+    "residual_summary": {
+      "definition": "actual price minus predicted price",
+      "mean": 17923.0727495653,
+      "median": 4671.607458061699,
+      "underprediction_fraction": 0.528952380952381,
+      "quantiles": [
+        {
+          "percentile": 0.05,
+          "residual": -141866.10217052334
+        },
+        {
+          "percentile": 0.25,
+          "residual": -35231.92650886389
+        },
+        {
+          "percentile": 0.5,
+          "residual": 4671.607458061699
+        },
+        {
+          "percentile": 0.75,
+          "residual": 54113.30338223116
+        },
+        {
+          "percentile": 0.95,
+          "residual": 206206.1027408468
+        }
+      ]
+    }
+  },
+  "form_options": {
+    "departments": [
+      "31",
+      "33",
+      "69",
+      "75",
+      "Other / not listed"
+    ],
+    "communes": [
+      "Ambar\u00e8s-et-Lagrave",
+      "Andernos-les-Bains",
+      "Arcachon",
+      "Ar\u00e8s",
+      "Aucamville",
+      "Audenge",
+      "Auterive",
+      "Bagn\u00e8res-de-Luchon",
+      "Balma",
+      "Belleville-en-Beaujolais",
+      "Bessi\u00e8res",
+      "Biganos",
+      "Blagnac",
+      "Blanquefort",
+      "Bordeaux",
+      "Bron",
+      "Bruges",
+      "B\u00e8gles",
+      "Caluire-et-Cuire",
+      "Castanet-Tolosan",
+      "Castelginest",
+      "Cenon",
+      "Cestas",
+      "Champagne-au-Mont-d'Or",
+      "Chassieu",
+      "Colomiers",
+      "Cornebarrieu",
+      "Craponne",
+      "Cugnaux",
+      "D\u00e9cines-Charpieu",
+      "Eysines",
+      "Floirac",
+      "Fonsorbes",
+      "Francheville",
+      "Genas",
+      "Givors",
+      "Gradignan",
+      "Grenade",
+      "Grigny",
+      "Gujan-Mestras",
+      "Hourtin",
+      "L'Union",
+      "La Teste-de-Buch",
+      "Lacanau",
+      "Langon",
+      "Le Bouscat",
+      "Le Haillan",
+      "Le Teich",
+      "Libourne",
+      "Lormont",
+      "Lyon 1er Arrondissement",
+      "Lyon 2e Arrondissement",
+      "Lyon 3e Arrondissement",
+      "Lyon 4e Arrondissement",
+      "Lyon 5e Arrondissement",
+      "Lyon 6e Arrondissement",
+      "Lyon 7e Arrondissement",
+      "Lyon 8e Arrondissement",
+      "Lyon 9e Arrondissement",
+      "L\u00e8ge-Cap-Ferret",
+      "L\u00e9guevin",
+      "Meyzieu",
+      "Mions",
+      "Mios",
+      "Muret",
+      "M\u00e9rignac",
+      "Oullins",
+      "Parempuyre",
+      "Paris 10e Arrondissement",
+      "Paris 11e Arrondissement",
+      "Paris 12e Arrondissement",
+      "Paris 13e Arrondissement",
+      "Paris 14e Arrondissement",
+      "Paris 15e Arrondissement",
+      "Paris 16e Arrondissement",
+      "Paris 17e Arrondissement",
+      "Paris 18e Arrondissement",
+      "Paris 19e Arrondissement",
+      "Paris 1er Arrondissement",
+      "Paris 20e Arrondissement",
+      "Paris 2e Arrondissement",
+      "Paris 3e Arrondissement",
+      "Paris 4e Arrondissement",
+      "Paris 5e Arrondissement",
+      "Paris 6e Arrondissement",
+      "Paris 7e Arrondissement",
+      "Paris 8e Arrondissement",
+      "Paris 9e Arrondissement",
+      "Pessac",
+      "Pibrac",
+      "Plaisance-du-Touch",
+      "Portet-sur-Garonne",
+      "Ramonville-Saint-Agne",
+      "Revel",
+      "Rillieux-la-Pape",
+      "Saint-Andr\u00e9-de-Cubzac",
+      "Saint-Fons",
+      "Saint-Gaudens",
+      "Saint-Genis-Laval",
+      "Saint-Jean",
+      "Saint-Jean-d'Illac",
+      "Saint-Lys",
+      "Saint-M\u00e9dard-en-Jalles",
+      "Saint-Orens-de-Gameville",
+      "Saint-Priest",
+      "Sainte-Foy-l\u00e8s-Lyon",
+      "Seysses",
+      "Soulac-sur-Mer",
+      "Talence",
+      "Tarare",
+      "Tassin-la-Demi-Lune",
+      "Toulouse",
+      "Tournefeuille",
+      "Vaulx-en-Velin",
+      "Villefranche-sur-Sa\u00f4ne",
+      "Villenave-d'Ornon",
+      "Villeneuve-Tolosane",
+      "Villeurbanne",
+      "V\u00e9nissieux",
+      "\u00c9cully",
+      "Other / not listed"
+    ],
+    "property_types": [
+      "Appartement",
+      "Maison",
+      "Other / not listed"
+    ]
+  },
+  "form_defaults": {
+    "surface_reelle_bati": 65.0,
+    "nombre_pieces_principales": 3,
+    "surface_terrain": 0.0,
+    "sale_month": 7,
+    "code_departement": "75",
+    "nom_commune": "Toulouse",
+    "type_local": "Appartement"
+  },
+  "limitation_note": "Covers 2024 residential sales in departments 75 (Paris), 69 (Rh\u00f4ne/Lyon), 33 (Gironde/Bordeaux), and 31 (Haute-Garonne/Toulouse). DVF excludes interior condition, floor number, and energy class (DPE)."
+}
