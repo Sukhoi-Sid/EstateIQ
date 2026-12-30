@@ -109,7 +109,7 @@ export default function HomePage({
             </span>
           </div>
           <span className="photo-tag">
-            {country.flag} {country.name} · {country.currencyCode}
+            {country.name} · {country.currencyCode}
           </span>
         </div>
       </section>

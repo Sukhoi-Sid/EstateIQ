@@ -40,14 +40,19 @@ Accurate residential property valuation requires accounting for location, dwelli
 
 ## 5. Application Screenshots
 
-*Genuine screenshots have not yet been captured in this repository. Add captured desktop, tablet, and mobile screenshots under `docs/screenshots/` and link them below:*
+Genuine screenshots captured from the running EstateIQ application (desktop `1440×900` and mobile `500×900`):
 
-| View | Placeholder |
+| Desktop View | Screenshot |
 | --- | --- |
-| Home (`#/home`) | `docs/screenshots/home.png` *(pending capture)* |
-| Property Valuation (`#/valuation`) | `docs/screenshots/valuation.png` *(pending capture)* |
-| Prediction Results (`#/results`) | `docs/screenshots/results.png` *(pending capture)* |
-| Model Insights (`#/insights`) | `docs/screenshots/insights.png` *(pending capture)* |
+| Home (`#/home`) | ![EstateIQ Home Desktop](docs/screenshots/home-desktop.png) |
+| Property Valuation (`#/valuation`) | ![EstateIQ Valuation Desktop](docs/screenshots/valuation-desktop.png) |
+| Model Insights (`#/insights`) | ![EstateIQ Model Insights Desktop](docs/screenshots/insights-desktop.png) |
+| Prediction Results (`#/results`) | ![EstateIQ Results Desktop](docs/screenshots/results-desktop.png) |
+
+| Mobile View (`500×900`) | Screenshot |
+| --- | --- |
+| Home Mobile (`#/home`) | ![EstateIQ Home Mobile](docs/screenshots/home-mobile.png) |
+| Valuation Mobile (`#/valuation`) | ![EstateIQ Valuation Mobile](docs/screenshots/valuation-mobile.png) |
 
 ## 6. System Architecture
 
@@ -249,7 +254,13 @@ Set-Location ..
 Copy-Item .env.example .env
 ```
 
-*(If datasets/models are not already present locally, download and train them using:)*
+### Model Artifact Requirements (Clean Clones)
+
+Raw third-party datasets (`data/raw/*`) and large serialized model binaries (`models/**/*.joblib`, including a 29.65 MB baseline model) are intentionally excluded from Git via `.gitignore`. On a fresh clone:
+
+- The **frontend builds and runs** immediately (`npm ci && npm run build`).
+- The **FastAPI backend starts safely** without crashing, truthfully returning `supported_count: 0` on `GET /api/countries` and a generic `HTTP 503` on `/api/health` (without exposing server paths) until artifacts are generated locally.
+- Run the commands below to download verified public datasets and regenerate all 7 trained models:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\download_data.py
@@ -258,6 +269,8 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe scripts\download_country_data.py
 .\.venv\Scripts\python.exe scripts\train_country_models.py
 ```
+
+Expected output locations: `models/tuned_best_model.joblib` (US) and `models/countries/<CC>/best_model.joblib` (`SG`, `AE`, `AU`, `FR`, `IN`, `GB`). Upstream dataset licensing rules remain governed by their respective providers listed in Section 9.
 
 ## 17. Environment Configuration
 

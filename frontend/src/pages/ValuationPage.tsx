@@ -365,7 +365,7 @@ export default function ValuationPage({
             >
               {countries.map((country) => (
                 <option key={country.code} value={country.code}>
-                  {country.flag} {country.name} — {country.currencyCode} ({country.currencySymbol})
+                  {country.name} — {country.currencyCode} ({country.currencySymbol})
                   {country.modelAvailable ? ` · ${country.marketScope}` : ' · coming soon'}
                 </option>
               ))}
@@ -423,7 +423,7 @@ export default function ValuationPage({
               <div className="form-topline">
                 <div>
                   <p className="eyebrow">
-                    {market.flag} {market.marketScope}
+                    {market.marketScope}
                   </p>
                   <h2>Property profile</h2>
                 </div>

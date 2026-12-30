@@ -201,7 +201,6 @@ export function SiteHeader({
           title={`${country.name} · ${country.currencyCode} (${country.currencySymbol})${country.modelAvailable ? ` — ${country.marketScope}` : ' — coming soon'}`}
         >
           <span className="sr-only">Selected country and currency</span>
-          <span aria-hidden="true">{country.flag}</span>
           <select
             aria-label="Selected country and currency"
             value={country.code}
@@ -295,7 +294,7 @@ export function SiteFooter({
       </div>
       <div className="footer-bottom">
         <span>
-          {country.flag} {country.name} · {country.currencyCode} ·{' '}
+          {country.name} · {country.currencyCode} ·{' '}
           {country.modelAvailable
             ? `${country.marketScope} model live`
             : 'Coming soon — dataset not yet integrated'}

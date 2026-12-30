@@ -96,7 +96,7 @@ export default function ModelInsights({
           aria-pressed={item.code === country.code}
           onClick={() => onCountryChange(item.code)}
         >
-          <span aria-hidden="true">{item.flag}</span> {item.code}
+          <span>{item.code}</span>
           {!item.modelAvailable && <small>soon</small>}
         </button>
       ))}
@@ -211,7 +211,7 @@ export default function ModelInsights({
     <main id="main-content" className="page-width content-page insights-page">
       <PageIntro
         eyebrow="Model transparency"
-        title={`${country.flag} ${country.name} — measured results.`}
+        title={`${country.name} — measured results.`}
         description={`${info.market_scope} · Native currency ${info.currency} (${info.currency_symbol}). All metrics come directly from this country's saved evaluation artifact.`}
       >
         {countrySwitcher}
